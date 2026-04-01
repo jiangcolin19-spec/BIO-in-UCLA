@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UCLA 文理学院 生物学相关本科专业全览</title>
+<style>
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #F5F4F0;
+    color: #333;
+    min-height: 100vh;
+  }
+
+  /* ===== PAGE WRAPPER ===== */
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  /* ===== HEADER ===== */
+  .hdr {
+    border-bottom: 2.5px solid #2E4057;
+    padding-bottom: 12px;
+    margin-bottom: 1.4rem;
+  }
+  .hdr-t {
+    font-size: 20px;
+    font-weight: 600;
+    color: #2E4057;
+    margin-bottom: 4px;
+  }
+  .hdr-s { font-size: 12px; color: #888; }
+
+  /* ===== TABS ===== */
+  .tabs {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 1.3rem;
+  }
+  .tab {
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 12.5px;
+    cursor: pointer;
+    border: 1px solid #CCC;
+    background: #fff;
+    color: #666;
+    font-weight: 500;
+    transition: all .15s;
+    user-select: none;
+  }
+  .tab:hover { border-color: #2E4057; color: #2E4057; }
+  .tab.on { background: #2E4057; color: #fff; border-color: #2E4057; }
+
+  .panel { display: none; }
+  .panel.on { display: block; }
+
+  /* ===== INTRO BOX ===== */
+  .introbox {
+    background: #EDEBE4;
+    border-radius: 10px;
+    padding: .9rem 1.1rem;
+    margin-bottom: 1.2rem;
+    font-size: 12px;
+    color: #555;
+    line-height: 1.75;
+  }
+  .info-box {
+    background: #E6F1FB;
+    border-radius: 8px;
+    padding: .8rem 1rem;
+    margin-bottom: 10px;
+    font-size: 11.5px;
+    color: #0C447C;
+    line-height: 1.75;
+  }
+  .tip-box {
+    background: #EEEDFE;
+    border-radius: 8px;
+    padding: .8rem 1rem;
+    margin-bottom: 10px;
+    font-size: 11.5px;
+    color: #3C3489;
+    line-height: 1.75;
+  }
+
+  /* ===== SECTION TITLE ===== */
+  .sec-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2E4057;
+    border-left: 3px solid #2E4057;
+    padding-left: 9px;
+    margin: 0 0 11px;
+  }
+
+  /* ===== OVERVIEW GRID ===== */
+  .og {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 11px;
+    margin-bottom: 1rem;
+  }
+  @media (max-width: 640px) { .og { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 420px) { .og { grid-template-columns: 1fr; } }
+
+  .oc {
+    background: #fff;
+    border: 1px solid #E0DED8;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .ostripe { height: 4px; }
+  .ob { padding: .8rem .9rem; }
+  .on2 { font-size: 10px; color: #999; margin-bottom: 3px; }
+  .oname { font-size: 13px; font-weight: 600; color: #222; margin-bottom: 2px; }
+  .odept { font-size: 10px; color: #999; margin-bottom: 7px; line-height: 1.45; }
+  .otags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .ot { font-size: 10px; padding: 2px 7px; border-radius: 20px; }
+
+  /* ===== DETAIL CARDS ===== */
+  .dc {
+    background: #fff;
+    border: 1px solid #E0DED8;
+    border-radius: 11px;
+    overflow: hidden;
+    margin-bottom: 13px;
+  }
+  .dh { padding: .9rem 1.1rem .7rem; }
+  .dnum { font-size: 11px; font-weight: 600; margin-bottom: 3px; }
+  .dname { font-size: 15px; font-weight: 600; color: #222; margin-bottom: 2px; }
+  .ddept { font-size: 10.5px; color: #999; margin-bottom: 8px; }
+  .dbadges { display: flex; flex-wrap: wrap; gap: 5px; }
+  .badge { font-size: 11px; padding: 3px 10px; border-radius: 20px; }
+  .db {
+    padding: .8rem 1.1rem 1rem;
+    border-top: 1px solid #EDEBE4;
+  }
+  .dgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 540px) { .dgrid { grid-template-columns: 1fr; } }
+  .dlabel {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #999;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: .3px;
+  }
+  .dtext { font-size: 11px; color: #555; line-height: 1.7; }
+  .ditem { font-size: 11px; color: #555; line-height: 1.65; margin-bottom: 3px; }
+  .pro { color: #0F6E56; }
+  .warn-c { color: #854F0B; }
+
+  /* ===== MINOR GRID ===== */
+  .mg3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 600px) { .mg3 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 380px) { .mg3 { grid-template-columns: 1fr; } }
+  .mc2 {
+    background: #EDEBE4;
+    border-radius: 8px;
+    padding: .75rem .9rem;
+  }
+  .mname2 { font-size: 12px; font-weight: 600; color: #222; margin-bottom: 3px; }
+  .mdesc { font-size: 10.5px; color: #777; line-height: 1.55; }
+
+  /* ===== TIP CARDS ===== */
+  .tipcard {
+    background: #EDEBE4;
+    border-radius: 9px;
+    padding: .9rem 1.1rem;
+    margin-bottom: 10px;
+  }
+  .tiptitle { font-size: 12.5px; font-weight: 600; color: #222; margin-bottom: 5px; }
+  .tiptext { font-size: 11.5px; color: #555; line-height: 1.75; }
+
+  /* ===== GPB GRID ===== */
+  .gpb-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 600px) { .gpb-grid { grid-template-columns: 1fr 1fr; } }
+  .gpb-item {
+    background: #EDEBE4;
+    border-radius: 7px;
+    padding: .5rem .7rem;
+  }
+  .gpb-name { font-size: 11px; font-weight: 600; color: #222; margin-bottom: 2px; }
+  .gpb-eng { font-size: 9.5px; color: #999; }
+  .gpb-flag { font-size: 9.5px; color: #854F0B; margin-top: 1px; }
+
+  /* ===== PHD CARDS ===== */
+  .phd-mg {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 11px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 620px) { .phd-mg { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 420px) { .phd-mg { grid-template-columns: 1fr; } }
+  .phd-c {
+    background: #fff;
+    border: 1px solid #E0DED8;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .phd-stripe { height: 4px; }
+  .phd-b { padding: .75rem .9rem; }
+  .phd-num { font-size: 10px; color: #999; margin-bottom: 2px; }
+  .phd-name { font-size: 12.5px; font-weight: 600; color: #222; margin-bottom: 5px; }
+  .phd-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: #999;
+    margin: 8px 0 3px;
+    text-transform: uppercase;
+    letter-spacing: .3px;
+  }
+  .phd-item { font-size: 11px; color: #555; line-height: 1.65; margin-bottom: 2px; }
+  .divider { border: none; border-top: 1px solid #EDEBE4; margin: 7px 0; }
+  .minor-item { font-size: 10.5px; color: #555; line-height: 1.7; margin-bottom: 3px; }
+  .minor-tag {
+    display: inline-block;
+    font-size: 9.5px;
+    padding: 1px 7px;
+    border-radius: 10px;
+    margin-right: 4px;
+    font-weight: 600;
+    vertical-align: middle;
+  }
+
+  /* ===== COLOR PALETTE ===== */
+  .s0 { background:#7F77DD } .c0{color:#3C3489} .bg0{background:#EEEDFE}
+  .s1 { background:#378ADD } .c1{color:#0C447C} .bg1{background:#E6F1FB}
+  .s2 { background:#1D9E75 } .c2{color:#085041} .bg2{background:#E1F5EE}
+  .s3 { background:#BA7517 } .c3{color:#633806} .bg3{background:#FAEEDA}
+  .s4 { background:#D85A30 } .c4{color:#791F1F} .bg4{background:#FCEBEB}
+  .s5 { background:#534AB7 } .c5{color:#26215C} .bg5{background:#EEEDFE}
+  .s6 { background:#0F6E56 } .c6{color:#04342C} .bg6{background:#E1F5EE}
+  .s7 { background:#185FA5 } .c7{color:#042C53} .bg7{background:#E6F1FB}
+  .s8 { background:#854F0B } .c8{color:#412402} .bg8{background:#FAEEDA}
+  .mt0{background:#EEEDFE;color:#3C3489}
+  .mt1{background:#E6F1FB;color:#0C447C}
+  .mt2{background:#E1F5EE;color:#085041}
+  .mt3{background:#FAEEDA;color:#633806}
+  .mt4{background:#FCEBEB;color:#791F1F}
+  .mt5{background:#EEEDFE;color:#26215C}
+  .mt6{background:#E1F5EE;color:#04342C}
+  .mt7{background:#E6F1FB;color:#042C53}
+  .mt8{background:#FAEEDA;color:#412402}
+
+  /* ===== FOOTER ===== */
+  .footer {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #DDD;
+    font-size: 11px;
+    color: #AAA;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="hdr">
+    <p class="hdr-t">UCLA 文理学院 生物学相关本科专业全览</p>
+    <p class="hdr-s">College of Letters &amp; Science &nbsp;·&nbsp; Division of Life Sciences &nbsp;·&nbsp; 2025–2026学年</p>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <div class="tab on"  onclick="sw('overview')">① 专业总览（9个）</div>
+    <div class="tab"     onclick="sw('detail')">② 各专业详解</div>
+    <div class="tab"     onclick="sw('minors')">③ 辅修方向（12个）</div>
+    <div class="tab"     onclick="sw('tips')">④ 专业选择建议</div>
+    <div class="tab"     onclick="sw('phd')">⑤ PhD深造及辅修课程建议</div>
+  </div>
+
+  <!-- ① OVERVIEW -->
+  <div class="panel on" id="panel-overview">
+    <div class="introbox">
+      UCLA文理学院生命科学部共设 <strong>9个本科专业</strong>（含B.A./B.S.学位选项），涵盖从分子层面到生态系统层面的完整生物学谱系。所有生命科学专业本科生在大一大二需完成统一的 <strong>Life Sciences Core（LS核心课程）</strong>，包括分子生物学（LS 7A/7B/7C）、化学、数学和物理基础，之后分流进入各专业的上层课程。B.A.要求相对宽松，无需完整LS核心。
+    </div>
+    <div class="og">
+      <div class="oc"><div class="ostripe s0"></div><div class="ob">
+        <p class="on2">专业 01 · 分子层面</p>
+        <p class="oname">分子、细胞与发育生物学</p>
+        <p class="odept">Molecular, Cell &amp; Developmental Biology (MCDB)<br>分子细胞发育生物学系</p>
+        <div class="otags"><span class="ot bg0 c0">B.S.</span><span class="ot bg0 c0">热门</span><span class="ot bg0 c0">科研导向</span></div>
+      </div></div>
+      <div class="oc"><div class="ostripe s1"></div><div class="ob">
+        <p class="on2">专业 02 · 微生物层面</p>
+        <p class="oname">微生物学、免疫学与分子遗传学</p>
+        <p class="odept">Microbiology, Immunology &amp; Molecular Genetics (MIMG)<br>微免分子遗传学系</p>
+        <div class="otags"><span class="ot bg1 c1">B.S.</span><span class="ot bg1 c1">医学预科</span><span class="ot bg1 c1">生物技术</span></div>
+      </div></div>
+      <div class="oc"><div class="ostripe s2"></div><div class="ob">
+        <p class="on2">专业 03 · 综合生物学</p>
+        <p class="oname">生物学</p>
+        <p class="odept">Biology<br>生态与进化生物学系（EEB）</p>
+        <div class="otags"><span class="ot bg2 c2">B.A./B.S.</span><span class="ot bg2 c2">灵活度最高</span></div>
+      </div></div>
+      <div class="oc"><div class="ostripe s3"></div><div class="ob">
+        <p class="on2">专业 04 · 生态进化</p>
+        <p class="oname">生态学、行为学与进化</p>
+        <p class="odept">Ecology, Behavior &amp; Evolution (EBE)<br>生态与进化生物学系（EEB）</p>
+        <div class="otags"><span class="ot bg3 c3">B.S.</span><span class="ot bg3 c3">保护生物学</span><span class="ot bg3 c3">野外研究</span></div>
+      </div></div>
+      <div class="oc"><div class="ostripe s4"></div><div class="ob">
+        <p class="on2">专业 05 · 海洋生物</p>
+        <p class="oname">海洋生物学</p>
+        <p class="odept">Marine Biology<br>生态与进化生物学系（EEB）</p>
+        <div class="otags"><span class="ot bg4 c4">B.S.</span><span class="ot bg4 c4">跨尺度研究</span></div>
+      </div></div>
+      <div class="oc"><div class="ostripe s5"></div><div class="ob">
+        <p class="on2">专业 06 · 神经科学</p>
+        <p class="oname">神经科学</p>
+        <p class="odept">Neuroscience<br>神经科学跨系项目（NIP）</p>
+        <div class="otags"><span class="ot bg5 c5">B.S.</span><span class="ot bg5 c5">跨学科</span><span class="ot bg5 c5">增长最快</span></div>
+      </div></div>
+      <div class="oc"><div class="ostripe s6"></div><div class="ob">
+        <p class="on2">专业 07 · 生理学</p>
+        <p class="oname">生理科学</p>
+        <p class="odept">Physiological Science<br>整合生物学与生理学系（IBP）</p>
+        <div class="otags"><span class="ot bg6 c6">B.S.</span><span class="ot bg6 c6">医学预科热门</span></div>
+      </div></div>
+      <div class="oc"><div class="ostripe s7"></div><div class="ob">
+        <p class="on2">专业 08 · 计算生物学</p>
+        <p class="oname">计算与系统生物学</p>
+        <p class="odept">Computational &amp; Systems Biology (CSB)<br>计算与系统生物学系</p>
+        <div class="otags"><span class="ot bg7 c7">B.S.</span><span class="ot bg7 c7">生信/AI</span><span class="ot bg7 c7">新兴热门</span></div>
+      </div></div>
+      <div class="oc"><div class="ostripe s8"></div><div class="ob">
+        <p class="on2">专业 09 · 跨学科</p>
+        <p class="oname">人类生物学与社会</p>
+        <p class="odept">Human Biology &amp; Society (HBS)<br>社会与遗传学研究所（ISG）</p>
+        <div class="otags"><span class="ot bg8 c8">B.A./B.S.</span><span class="ot bg8 c8">申请制</span><span class="ot bg8 c8">你的方向</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- ② DETAIL -->
+  <div class="panel" id="panel-detail">
+
+    <div class="dc"><div class="dh">
+      <p class="dnum c0">01 · MCDB — 分子、细胞与发育生物学</p>
+      <p class="dname">最核心的分子生物学专业，技术深度最强</p>
+      <p class="ddept">分子细胞发育生物学系 · B.S.学位 · 竞争激烈</p>
+      <div class="dbadges"><span class="badge bg0 c0">分子遗传学</span><span class="badge bg0 c0">细胞信号传导</span><span class="badge bg0 c0">基因调控</span><span class="badge bg0 c0">发育生物学</span></div>
+    </div><div class="db"><div class="dgrid">
+      <div>
+        <p class="dlabel">专业核心内容</p>
+        <p class="dtext">用分子遗传学手段研究小鼠/斑马鱼/果蝇等多细胞模式生物，聚焦细胞信号传导、基因调控、生物节律与形态发生等核心议题。基因组时代的核心工具专业，与CRISPR等前沿技术高度契合。</p>
+        <p class="dlabel" style="margin-top:10px">职业方向</p>
+        <p class="ditem"><span class="pro">▶</span> 细胞/分子生物学PhD（最直通）</p>
+        <p class="ditem"><span class="pro">▶</span> 生物技术/制药行业研发岗</p>
+        <p class="ditem"><span class="pro">▶</span> 医学/牙医/药学院（pre-med热门）</p>
+        <p class="ditem"><span class="pro">▶</span> 基因编辑/合成生物学行业</p>
+      </div>
+      <div>
+        <p class="dlabel">优势</p>
+        <p class="ditem">✓ <span style="color:#0F6E56">技术深度最强，实验室技能最扎实</span></p>
+        <p class="ditem">✓ <span style="color:#0F6E56">可选计算专业方向，跨足生物信息学</span></p>
+        <p class="ditem">✓ <span style="color:#0F6E56">诺奖级教授科研资源，学术背书强</span></p>
+        <p class="dlabel" style="margin-top:8px">劣势</p>
+        <p class="ditem">✗ <span style="color:#993C1D">课程强度高，每门核心课须C或以上</span></p>
+        <p class="ditem">✗ <span style="color:#993C1D">竞争极激烈，进顶级实验室需主动争取</span></p>
+        <p class="ditem">✗ <span style="color:#993C1D">不可与Biochemistry/MIMG双主修</span></p>
+      </div>
+    </div></div></div>
+
+    <div class="dc"><div class="dh">
+      <p class="dnum c1">02 · MIMG — 微生物学、免疫学与分子遗传学</p>
+      <p class="dname">与生物技术/医学行业对接最直接的专业</p>
+      <p class="ddept">微免分子遗传学系 · B.S.学位 · 选修弹性大</p>
+      <div class="dbadges"><span class="badge bg1 c1">微生物学</span><span class="badge bg1 c1">免疫学</span><span class="badge bg1 c1">病毒学</span><span class="badge bg1 c1">分子遗传学</span></div>
+    </div><div class="db"><div class="dgrid">
+      <div>
+        <p class="dlabel">专业核心内容</p>
+        <p class="dtext">涵盖普通/医学微生物学、免疫学、分子遗传学、生物化学、病毒学全谱系。弹性选修机制允许根据个人目标定制课程方向，偏临床或偏实验室科研均可。</p>
+        <p class="dlabel" style="margin-top:10px">职业方向</p>
+        <p class="ditem"><span class="pro">▶</span> 生物技术/制药行业（最直接路径）</p>
+        <p class="ditem"><span class="pro">▶</span> 微生物学/生化实验室职业</p>
+        <p class="ditem"><span class="pro">▶</span> 医学/牙医/药学/公共卫生预科</p>
+        <p class="ditem"><span class="pro">▶</span> 病毒学、免疫学、遗传学PhD</p>
+      </div>
+      <div>
+        <p class="dlabel">优势</p>
+        <p class="ditem">✓ <span style="color:#0F6E56">与生技/制药行业对接最直接</span></p>
+        <p class="ditem">✓ <span style="color:#0F6E56">选修弹性大，可按个人目标定制</span></p>
+        <p class="ditem">✓ <span style="color:#0F6E56">病毒学/免疫学方向全美顶级</span></p>
+        <p class="dlabel" style="margin-top:8px">劣势</p>
+        <p class="ditem">✗ <span style="color:#993C1D">不可与MCDB双主修</span></p>
+        <p class="ditem">✗ <span style="color:#993C1D">竞争激烈，入门要求严格</span></p>
+      </div>
+    </div></div></div>
+
+    <div class="dc"><div class="dh">
+      <p class="dnum c2">03 · Biology — 生物学（灵活度最高）</p>
+      <p class="dname">唯一可自主设计课程的生物学专业</p>
+      <p class="ddept">生态与进化生物学系(EEB) · B.A. 或 B.S.</p>
+      <div class="dbadges"><span class="badge bg2 c2">跨系选课</span><span class="badge bg2 c2">自主设计</span><span class="badge bg2 c2">最低门槛</span></div>
+    </div><div class="db"><div class="dgrid">
+      <div>
+        <p class="dlabel">专业核心内容</p>
+        <p class="dtext">允许从多个大类自主选课，横跨全部生命科学系。最适合尚未确定细分方向的学生。B.A.路径课程要求最宽松，与其他专业双修兼容性最高。</p>
+        <p class="dlabel" style="margin-top:10px">职业方向</p>
+        <p class="ditem"><span class="pro">▶</span> 多元化科学职业路径（灵活）</p>
+        <p class="ditem"><span class="pro">▶</span> 医学/健康相关专业申请</p>
+        <p class="ditem"><span class="pro">▶</span> 科学教育/科学传播</p>
+      </div>
+      <div>
+        <p class="dlabel">优势</p>
+        <p class="ditem">✓ <span style="color:#0F6E56">灵活度九个专业最高</span></p>
+        <p class="ditem">✓ <span style="color:#0F6E56">B.A.路径与其他专业双修最兼容</span></p>
+        <p class="dlabel" style="margin-top:8px">劣势</p>
+        <p class="ditem">✗ <span style="color:#993C1D">方向感弱，不利于精深发展</span></p>
+        <p class="ditem">✗ <span style="color:#993C1D">职业定位模糊，需自主规划</span></p>
+      </div>
+    </div></div></div>
+
+    <div class="dc"><div class="dh">
+      <p class="dnum c5">06 · Neuroscience — 神经科学 ⚠️ 特殊限制</p>
+      <p class="dname">跨文理学院与医学院的交叉项目，增长最快</p>
+      <p class="ddept">神经科学跨系项目(NIP) · B.S.学位 · 必须直接录取</p>
+      <div class="dbadges"><span class="badge bg5 c5">直接录取专业</span><span class="badge bg5 c5">⚠️ 入学后不可转入</span><span class="badge bg5 c5">本科即可进实验室</span></div>
+    </div><div class="db"><div class="dgrid">
+      <div>
+        <p class="dlabel">专业核心内容</p>
+        <p class="dtext">覆盖神经生理学、分子神经生物学、药理学、神经精神病学、认知神经科学。由文理学院与医学院多个系联合开设，本科期间即可参与神经科学实验室科研。是UCLA生命科学扩张最快的专业之一。</p>
+        <p class="dlabel" style="margin-top:10px">职业方向</p>
+        <p class="ditem"><span class="pro">▶</span> 神经科学/认知科学PhD</p>
+        <p class="ditem"><span class="pro">▶</span> 医学/精神科/神经科预科</p>
+        <p class="ditem"><span class="pro">▶</span> 生物技术/制药行业</p>
+      </div>
+      <div>
+        <p class="dlabel">优势</p>
+        <p class="ditem">✓ <span style="color:#0F6E56">跨学科资源丰富，科研机会多</span></p>
+        <p class="ditem">✓ <span style="color:#0F6E56">可在大一大二早期进入实验室</span></p>
+        <p class="dlabel" style="margin-top:8px">劣势与关键限制</p>
+        <p class="ditem">✗ <span style="color:#993C1D;font-weight:600">⚠️ 必须申请UCLA时直接录取，入学后任何学生都无法转入</span></p>
+        <p class="ditem">✗ <span style="color:#993C1D">含Neuroscience Minor需已正式声明专业</span></p>
+      </div>
+    </div></div></div>
+
+    <div class="dc"><div class="dh">
+      <p class="dnum c7">08 · CSB — 计算与系统生物学</p>
+      <p class="dname">生物×数学×计算机，生信/AI时代的新热门</p>
+      <p class="ddept">计算与系统生物学系 · B.S.学位 · 近年快速扩张</p>
+      <div class="dbadges"><span class="badge bg7 c7">基因组学</span><span class="badge bg7 c7">生物信息学</span><span class="badge bg7 c7">AI药物发现</span><span class="badge bg7 c7">就业市场极强</span></div>
+    </div><div class="db"><div class="dgrid">
+      <div>
+        <p class="dlabel">专业核心内容</p>
+        <p class="dtext">将数学建模、计算机科学与生命科学深度融合，涉及基因组学、生物信息学、系统生物学、网络生物学等前沿领域。是UCLA生命科学中与AI/数据科学交叉最深的专业，近年就业竞争力快速上升。</p>
+        <p class="dlabel" style="margin-top:10px">职业方向</p>
+        <p class="ditem"><span class="pro">▶</span> 生物信息学/基因组学行业</p>
+        <p class="ditem"><span class="pro">▶</span> AI药物发现/精准医疗公司</p>
+        <p class="ditem"><span class="pro">▶</span> 计算生物学PhD</p>
+        <p class="ditem"><span class="pro">▶</span> 科技公司生物数据岗</p>
+      </div>
+      <div>
+        <p class="dlabel">优势</p>
+        <p class="ditem">✓ <span style="color:#0F6E56">AI时代最具竞争力的生命科学专业</span></p>
+        <p class="ditem">✓ <span style="color:#0F6E56">跨领域就业市场宽广</span></p>
+        <p class="ditem">✓ <span style="color:#0F6E56">可与CS/数学结合的双重背景</span></p>
+        <p class="dlabel" style="margin-top:8px">劣势</p>
+        <p class="ditem">✗ <span style="color:#993C1D">数学要求高，课程负担重</span></p>
+        <p class="ditem">✗ <span style="color:#993C1D">近年竞争愈发激烈</span></p>
+      </div>
+    </div></div></div>
+
+    <div class="dc"><div class="dh">
+      <p class="dnum c8">09 · HBS — 人类生物学与社会（你的方向）</p>
+      <p class="dname">全美独一无二的生物×社会交叉专业</p>
+      <p class="ddept">社会与遗传学研究所（ISG）· B.A. 或 B.S. · 申请制（约220人/年）</p>
+      <div class="dbadges"><span class="badge bg8 c8">限额录取（需申请）</span><span class="badge bg8 c8">生物×政策×伦理</span></div>
+    </div><div class="db"><div class="dgrid">
+      <div>
+        <p class="dlabel">专业核心内容</p>
+        <p class="dtext">21世纪的重大社会议题（基因编辑、基因组学伦理、生物技术政策）均涉及生物与社会的交叉。该专业培养学生理解生物科学的伦理、法律与社会影响，特别聚焦现代遗传学与基因组学的社会语境。入学需单独申请，审核简历、短文与研究热情。</p>
+        <p class="dlabel" style="margin-top:10px">职业方向</p>
+        <p class="ditem"><span class="pro">▶</span> 基因咨询师（遗传咨询）</p>
+        <p class="ditem"><span class="pro">▶</span> 公共卫生/健康政策</p>
+        <p class="ditem"><span class="pro">▶</span> 医学/健康相关专业预科</p>
+        <p class="ditem"><span class="pro">▶</span> 生物伦理/科学政策研究</p>
+      </div>
+      <div>
+        <p class="dlabel">优势</p>
+        <p class="ditem">✓ <span style="color:#0F6E56">全美独一无二，其他UC无法复制</span></p>
+        <p class="ditem">✓ <span style="color:#0F6E56">高度灵活的职业路径：医学/法律/政策/公卫</span></p>
+        <p class="ditem">✓ <span style="color:#0F6E56">已成UCLA新生最受欢迎专业之一</span></p>
+        <p class="ditem">✓ <span style="color:#0F6E56">顶石研究项目让学生早接触真实学术输出</span></p>
+        <p class="dlabel" style="margin-top:8px">劣势</p>
+        <p class="ditem">✗ <span style="color:#993C1D">Pre阶段结束后需竞争性再申请，不保证录取</span></p>
+        <p class="ditem">✗ <span style="color:#993C1D">B.A.课程量不足60个上层学分，需额外补修</span></p>
+        <p class="ditem">✗ <span style="color:#993C1D">B.A.与B.S.一旦申请录取后无法互换</span></p>
+      </div>
+    </div></div></div>
+
+    <div class="info-box">生态学/行为学/进化（EBE）、海洋生物学（Marine Biology）、生理科学（Physiological Science）三个专业在结构上类似，分别侧向野外生态、海洋科学、人体生理方向，均以B.S.为主，医学预科路径均可行。</div>
+  </div>
+
+  <!-- ③ MINORS -->
+  <div class="panel" id="panel-minors">
+    <div class="introbox">
+      UCLA文理学院生命科学部提供12个辅修方向，可与主专业灵活搭配，也可作为其他院系学生扩展生物学知识的通道。
+    </div>
+    <div class="mg3">
+      <div class="mc2"><p class="mname2">生物医学研究（Biomedical Research）</p><p class="mdesc">聚焦实验室科研技能，为医学院/PhD申请做准备，由MCDB系开设</p></div>
+      <div class="mc2"><p class="mname2">保护生物学（Conservation Biology）</p><p class="mdesc">侧重物种保护与生物多样性，由EEB系开设，与野外研究结合紧密</p></div>
+      <div class="mc2"><p class="mname2">进化医学（Evolutionary Medicine）</p><p class="mdesc">用进化视角理解疾病，EEB系开设，适合医学预科生拓展视野</p></div>
+      <div class="mc2"><p class="mname2">数学生物学（Mathematical Biology）</p><p class="mdesc">将数学建模应用于生物系统，适合MCDB/CSB/EBE主修生深化定量能力</p></div>
+      <div class="mc2"><p class="mname2">神经科学（Neuroscience）</p><p class="mdesc">神经科学辅修课程，适合心理学/生理科学等其他生命科学主修生选修</p></div>
+      <div class="mc2"><p class="mname2">结构生物学（Structural Biology）</p><p class="mdesc">聚焦蛋白质结构与功能，与分子生物学/化学深度交叉</p></div>
+      <div class="mc2"><p class="mname2">系统生物学（Systems Biology）</p><p class="mdesc">研究生物系统的整体行为，适合CSB或MCDB主修生补充系统视角</p></div>
+      <div class="mc2"><p class="mname2">社会与遗传学（Society and Genetics）</p><p class="mdesc">ISG开设，探讨遗传学的社会影响，适合HBS主修或文科生跨界</p></div>
+      <div class="mc2"><p class="mname2">环境系统与社会（Environmental Systems &amp; Society）</p><p class="mdesc">跨学科环境研究，将生态与政策结合</p></div>
+      <div class="mc2"><p class="mname2">脑与行为健康（Brain and Behavioral Health）</p><p class="mdesc">整合神经科学、心理学与公共卫生视角</p></div>
+      <div class="mc2"><p class="mname2">应用发展心理学（Applied Developmental Psychology）</p><p class="mdesc">由心理学系开设，与神经生物学/心理生物学交叉</p></div>
+      <div class="mc2"><p class="mname2">科学教育（Science Education）</p><p class="mdesc">为志向成为科学教师的学生设计，与CATEACh项目联动</p></div>
+    </div>
+  </div>
+
+  <!-- ④ TIPS -->
+  <div class="panel" id="panel-tips">
+    <div class="introbox">
+      以下建议基于UCLA文理学院的专业设置特点，针对不同目标学生给出选专业的参考框架。
+    </div>
+    <div class="tipcard">
+      <p class="tiptitle">想进入生物技术/制药行业就业</p>
+      <p class="tiptext">优先考虑 <strong>MIMG</strong>（与行业最直接对接）或 <strong>MCDB</strong>（分子工具最扎实）。如果对数据分析/AI方向有兴趣，<strong>CSB（计算与系统生物学）</strong>近年就业市场极强，是三者中增长最快的选择。</p>
+    </div>
+    <div class="tipcard">
+      <p class="tiptitle">目标申请医学院（MD）</p>
+      <p class="tiptext"><strong>生理科学</strong>是UCLA最传统的pre-med路径，课程设置与MCAT高度对应。<strong>MIMG</strong>和<strong>MCDB</strong>同样是热门pre-med专业。<strong>人类生物学与社会</strong>也培养了许多成功申请医学院的学生，但需单独申请入学，名额有限。</p>
+    </div>
+    <div class="tipcard">
+      <p class="tiptitle">目标读博（PhD）走学术/科研路线</p>
+      <p class="tiptext"><strong>MCDB</strong>的研究深度最强，本科期间进入顶级实验室的机会多，是最直接的学术预备路径。<strong>神经科学</strong>跨系项目早期参与科研的机会很多，也非常适合。<strong>CSB</strong>是计算生物学/生物信息学PhD的理想预备专业。</p>
+    </div>
+    <div class="tipcard">
+      <p class="tiptitle">还没确定具体方向，希望保持灵活性</p>
+      <p class="tiptext"><strong>生物学（Biology B.A.）</strong>是灵活度最高的选项，可以在大一大二广泛探索后再聚焦，且与其他专业双主修最为兼容。到大二末再根据探索结果转向更专业的MCDB、MIMG或EBE也是成熟的路径。</p>
+    </div>
+    <div class="tipcard">
+      <p class="tiptitle">重要：B.A. vs B.S. 的区别</p>
+      <p class="tiptext">B.A.完成基础层面的生命科学、化学和统计预备课即可；B.S.则需完成完整的 <strong>Life Sciences Core（LS核心课）</strong>，包括长达一至两年的生命科学、数学、化学、物理综合基础训练。目标PhD或生物技术行业的学生，强烈建议选B.S.路径。</p>
+    </div>
+  </div>
+
+  <!-- ⑤ PHD -->
+  <div class="panel" id="panel-phd">
+
+    <p class="sec-title">UCLA Graduate Programs in Bioscience（GPB）— PhD核心平台 · 12个方向</p>
+    <div class="info-box"><strong>申请规则：</strong>每年仅一次机会，截止日期 <strong>12月1日</strong>；每位申请者只能选择<strong>一个 Home Area</strong>；面试在次年1–3月举行。⚠️ 标注的4个方向申请时须先提交官方成绩单。</div>
+    <div class="gpb-grid">
+      <div class="gpb-item"><p class="gpb-name">生物化学/生物物理与结构生物学</p><p class="gpb-eng">Biochemistry, Biophysics &amp; Structural Biology</p></div>
+      <div class="gpb-item"><p class="gpb-name">生物信息学</p><p class="gpb-eng">Bioinformatics</p><p class="gpb-flag">⚠️ 申请前须提交成绩单</p></div>
+      <div class="gpb-item"><p class="gpb-name">细胞与发育生物学</p><p class="gpb-eng">Cell &amp; Developmental Biology</p></div>
+      <div class="gpb-item"><p class="gpb-name">基因调控/表观基因组/转录组</p><p class="gpb-eng">Gene Regulation, Epigenomics &amp; Transcriptomics</p></div>
+      <div class="gpb-item"><p class="gpb-name">遗传学与基因组学</p><p class="gpb-eng">Genetics &amp; Genomics</p></div>
+      <div class="gpb-item"><p class="gpb-name">免疫/微生物/分子病理学</p><p class="gpb-eng">Immunity, Microbes &amp; Molecular Pathogenesis</p></div>
+      <div class="gpb-item"><p class="gpb-name">医学信息学</p><p class="gpb-eng">Medical Informatics</p></div>
+      <div class="gpb-item"><p class="gpb-name">分子药理学</p><p class="gpb-eng">Molecular Pharmacology</p><p class="gpb-flag">⚠️ 申请前须提交成绩单</p></div>
+      <div class="gpb-item"><p class="gpb-name">分子/细胞/整合生理学</p><p class="gpb-eng">Molecular, Cellular &amp; Integrative Physiology</p></div>
+      <div class="gpb-item"><p class="gpb-name">神经科学</p><p class="gpb-eng">Neuroscience</p><p class="gpb-flag">⚠️ 申请前须提交成绩单</p></div>
+      <div class="gpb-item"><p class="gpb-name">物理与生物医学</p><p class="gpb-eng">Physics &amp; Biology in Medicine</p><p class="gpb-flag">⚠️ 申请前须提交成绩单</p></div>
+      <div class="gpb-item"><p class="gpb-name">系统生物学</p><p class="gpb-eng">Systems Biology</p></div>
+    </div>
+
+    <p class="sec-title">各专业PhD深造方向与针对性辅修建议</p>
+
+    <!-- Row 1 -->
+    <div class="phd-mg">
+      <div class="phd-c"><div class="phd-stripe s0"></div><div class="phd-b">
+        <p class="phd-num c0">01 · MCDB</p><p class="phd-name">分子、细胞与发育生物学</p>
+        <p class="phd-label">主要PhD去向</p>
+        <p class="phd-item"><span class="pro">▶</span> GPB：细胞与发育生物学（最直接）</p>
+        <p class="phd-item"><span class="pro">▶</span> GPB：基因调控/表观基因组</p>
+        <p class="phd-item"><span class="pro">▶</span> GPB：遗传学与基因组学</p>
+        <p class="phd-item"><span class="pro">▶</span> MD/PhD联合（MSTP项目）</p>
+        <div class="divider"></div>
+        <p class="phd-label">针对性辅修建议</p>
+        <p class="minor-item"><span class="minor-tag mt0">生物信息学 Minor</span>目标GPB生信方向时强烈建议</p>
+        <p class="minor-item"><span class="minor-tag mt0">结构生物学 Minor</span>目标药物设计PhD时选修</p>
+        <p class="minor-item"><span class="minor-tag mt0">统计学 Minor</span>所有定量生物学方向通用加分</p>
+      </div></div>
+      <div class="phd-c"><div class="phd-stripe s1"></div><div class="phd-b">
+        <p class="phd-num c1">02 · MIMG</p><p class="phd-name">微生物学、免疫学与分子遗传学</p>
+        <p class="phd-label">主要PhD去向</p>
+        <p class="phd-item"><span class="pro">▶</span> GPB：免疫/微生物/分子病理学（最匹配）</p>
+        <p class="phd-item"><span class="pro">▶</span> GPB：遗传学与基因组学</p>
+        <p class="phd-item"><span class="pro">▶</span> GPB：分子药理学</p>
+        <p class="phd-item"><span class="pro">▶</span> MPH：流行病学/感染性疾病</p>
+        <div class="divider"></div>
+        <p class="phd-label">针对性辅修建议</p>
+        <p class="minor-item"><span class="minor-tag mt1">生物医学研究 Minor</span>强化科研能力，直接提升GPB竞争力</p>
+        <p class="minor-item"><span class="minor-tag mt1">统计学 Minor</span>流行病学/公卫方向必备定量基础</p>
+        <p class="minor-item"><span class="minor-tag mt1">系统生物学 Minor</span>目标GPB系统方向或生技行业时</p>
+      </div></div>
+      <div class="phd-c"><div class="phd-stripe s2"></div><div class="phd-b">
+        <p class="phd-num c2">03 · Biology</p><p class="phd-name">生物学（B.A./B.S.）</p>
+        <p class="phd-label">主要PhD去向</p>
+        <p class="phd-item"><span class="pro">▶</span> GPB：细胞与发育生物学（B.S.路径）</p>
+        <p class="phd-item"><span class="pro">▶</span> 生态学/进化生物学PhD</p>
+        <p class="phd-item"><span class="pro">▶</span> 科学教育PhD（B.A.路径）</p>
+        <p class="phd-item"><span class="warn-c">⚠️</span> B.A.直申GPB竞争力较弱</p>
+        <div class="divider"></div>
+        <p class="phd-label">针对性辅修建议</p>
+        <p class="minor-item"><span class="minor-tag mt2">生物医学研究 Minor</span>B.A.学生强烈建议，弥补实验技能</p>
+        <p class="minor-item"><span class="minor-tag mt2">保护生物学 Minor</span>目标生态/进化PhD时搭配</p>
+        <p class="minor-item"><span class="minor-tag mt2">数学生物学 Minor</span>增强定量能力，提升PhD竞争力</p>
+      </div></div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="phd-mg">
+      <div class="phd-c"><div class="phd-stripe s3"></div><div class="phd-b">
+        <p class="phd-num c3">04 · EBE</p><p class="phd-name">生态学、行为学与进化</p>
+        <p class="phd-label">主要PhD去向</p>
+        <p class="phd-item"><span class="pro">▶</span> UCLA EEB系生态与进化生物学PhD</p>
+        <p class="phd-item"><span class="pro">▶</span> 保护生物学PhD</p>
+        <p class="phd-item"><span class="pro">▶</span> 环境科学/政策PhD或Master</p>
+        <p class="phd-item"><span class="pro">▶</span> MPH：生态医学/环境健康方向</p>
+        <div class="divider"></div>
+        <p class="phd-label">针对性辅修建议</p>
+        <p class="minor-item"><span class="minor-tag mt3">保护生物学 Minor</span>EBE最天然搭配，几乎零额外课程</p>
+        <p class="minor-item"><span class="minor-tag mt3">统计学/数学生物学 Minor</span>现代生态学PhD必备定量能力</p>
+        <p class="minor-item"><span class="minor-tag mt3">环境系统与社会 Minor</span>目标环境政策方向时选修</p>
+      </div></div>
+      <div class="phd-c"><div class="phd-stripe s4"></div><div class="phd-b">
+        <p class="phd-num c4">05 · Marine Biology</p><p class="phd-name">海洋生物学</p>
+        <p class="phd-label">主要PhD去向</p>
+        <p class="phd-item"><span class="pro">▶</span> 海洋科学/海洋生物学PhD（Scripps等）</p>
+        <p class="phd-item"><span class="pro">▶</span> 生态与进化生物学PhD</p>
+        <p class="phd-item"><span class="pro">▶</span> 环境科学PhD/政策Master</p>
+        <p class="phd-item"><span class="pro">▶</span> 渔业管理/海洋政策方向</p>
+        <div class="divider"></div>
+        <p class="phd-label">针对性辅修建议</p>
+        <p class="minor-item"><span class="minor-tag mt4">保护生物学 Minor</span>海洋保护方向必选</p>
+        <p class="minor-item"><span class="minor-tag mt4">统计学 Minor</span>海洋生态学定量研究基础</p>
+        <p class="minor-item"><span class="minor-tag mt4">环境系统与社会 Minor</span>海洋政策/渔业管理方向</p>
+      </div></div>
+      <div class="phd-c"><div class="phd-stripe s5"></div><div class="phd-b">
+        <p class="phd-num c5">06 · Neuroscience</p><p class="phd-name">神经科学 ⚠️ 须直接录取</p>
+        <p class="phd-label">主要PhD去向</p>
+        <p class="phd-item"><span class="pro">▶</span> GPB：神经科学（最强竞争力）</p>
+        <p class="phd-item"><span class="pro">▶</span> GPB：分子/细胞/整合生理学</p>
+        <p class="phd-item"><span class="pro">▶</span> 认知科学/心理学PhD</p>
+        <p class="phd-item"><span class="pro">▶</span> 医学院（MD）：神经科/精神科</p>
+        <div class="divider"></div>
+        <p class="phd-label">针对性辅修建议</p>
+        <p class="minor-item"><span class="minor-tag mt5">脑与行为健康 Minor</span>临床神经科学方向的自然搭配</p>
+        <p class="minor-item"><span class="minor-tag mt5">统计学 Minor</span>神经影像/计算神经科学方向必备</p>
+        <p class="minor-item"><span class="minor-tag mt5">生物医学研究 Minor</span>早期强化科研技能，GPB竞争力大幅提升</p>
+      </div></div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="phd-mg">
+      <div class="phd-c"><div class="phd-stripe s6"></div><div class="phd-b">
+        <p class="phd-num c6">07 · Physiological Science</p><p class="phd-name">生理科学</p>
+        <p class="phd-label">主要PhD去向</p>
+        <p class="phd-item"><span class="pro">▶</span> GPB：分子/细胞/整合生理学（最匹配）</p>
+        <p class="phd-item"><span class="pro">▶</span> GPB：神经科学（生理方向）</p>
+        <p class="phd-item"><span class="pro">▶</span> 医学院（MD）：最传统pre-med路径</p>
+        <p class="phd-item"><span class="pro">▶</span> 物理治疗博士（DPT）/运动医学</p>
+        <div class="divider"></div>
+        <p class="phd-label">针对性辅修建议</p>
+        <p class="minor-item"><span class="minor-tag mt6">神经科学 Minor</span>GPB神经/生理方向的重要补充</p>
+        <p class="minor-item"><span class="minor-tag mt6">统计学 Minor</span>临床研究/医学统计的必要基础</p>
+        <p class="minor-item"><span class="minor-tag mt6">生物医学研究 Minor</span>强化实验室背景，提升MD/PhD竞争力</p>
+      </div></div>
+      <div class="phd-c"><div class="phd-stripe s7"></div><div class="phd-b">
+        <p class="phd-num c7">08 · CSB</p><p class="phd-name">计算与系统生物学</p>
+        <p class="phd-label">主要PhD去向</p>
+        <p class="phd-item"><span class="pro">▶</span> GPB：生物信息学（最直接对口）</p>
+        <p class="phd-item"><span class="pro">▶</span> GPB：系统生物学</p>
+        <p class="phd-item"><span class="pro">▶</span> GPB：医学信息学</p>
+        <p class="phd-item"><span class="pro">▶</span> UCLA CS系：计算生物学/AI方向PhD</p>
+        <div class="divider"></div>
+        <p class="phd-label">针对性辅修建议</p>
+        <p class="minor-item"><span class="minor-tag mt7">结构生物学 Minor</span>AlphaFold时代结构+计算黄金组合</p>
+        <p class="minor-item"><span class="minor-tag mt7">数学生物学 Minor</span>GPB系统生物学方向的重要加分</p>
+        <p class="minor-item"><span class="minor-tag mt7">统计学 Minor</span>生物统计方向必备（主修数学课已覆盖则可省）</p>
+      </div></div>
+      <div class="phd-c"><div class="phd-stripe s8"></div><div class="phd-b">
+        <p class="phd-num c8">09 · HBS（你的方向）</p><p class="phd-name">人类生物学与社会</p>
+        <p class="phd-label">主要PhD/专业学位去向</p>
+        <p class="phd-item"><span class="pro">▶</span> 法学院（JD）：生物伦理/医疗法律</p>
+        <p class="phd-item"><span class="pro">▶</span> MPH：健康政策/社会决定因素</p>
+        <p class="phd-item"><span class="pro">▶</span> 医学院（MD）：B.S.路径，差异化亮点</p>
+        <p class="phd-item"><span class="pro">▶</span> 公共政策MPP / STS科技与社会PhD</p>
+        <p class="phd-item"><span class="warn-c">⚠️</span> 直申GPB理科PhD竞争力弱，须大量补充实验课</p>
+        <div class="divider"></div>
+        <p class="phd-label">针对性辅修建议</p>
+        <p class="minor-item"><span class="minor-tag mt8">生物医学研究 Minor</span>B.A.学生最关键，是HBS→GPB的必要准备</p>
+        <p class="minor-item"><span class="minor-tag mt8">社会与遗传学 Minor</span>与HBS天然重叠，几乎零负担，直接强化深度</p>
+        <p class="minor-item"><span class="minor-tag mt8">统计学 Minor</span>MPH/公共卫生政策方向必要定量基础</p>
+        <p class="minor-item"><span class="minor-tag mt8">神经科学 Minor</span>B.S.路径目标GPB神经科学时的关键补充</p>
+      </div></div>
+    </div>
+
+    <div class="tip-box">
+      <strong>辅修选择核心逻辑（三条规则）</strong><br><br>
+      ① 目标GPB理科PhD → 优先「生物医学研究 Minor」强化科研，再配「统计学」增强定量，对所有方向普遍适用。<br><br>
+      ② 目标医学院（MD）→「神经科学 Minor」或「生物医学研究 Minor」是最常见搭配，在MCAT之外展示科研深度。<br><br>
+      ③ HBS学生 → 「生物医学研究 Minor」最关键，建议大一即开始规划；「社会与遗传学 Minor」是政策/法律/公卫路径的零成本最优搭配。
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    内容基于 UCLA General Catalog 2025–2026 · 仅供参考，具体要求以各系官网及学业顾问确认为准
+  </div>
+
+</div>
+
+<script>
+function sw(id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  document.querySelector('[onclick="sw(\'' + id + '\')"]').classList.add('on');
+  document.getElementById('panel-' + id).classList.add('on');
+}
+</script>
+</body>
+</html>
